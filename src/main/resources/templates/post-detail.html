@@ -1,0 +1,49 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh"
+      th:replace="layout :: layout(~{::main})">
+<main>
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-9">
+            <div class="mb-3">
+                <a class="btn btn-sm btn-link px-0" href="/">
+                    <i class="bi bi-arrow-left"></i> 返回列表
+                </a>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <h1 class="h3 fw-bold mb-2" th:text="${post.title}">标题</h1>
+
+                    <div class="d-flex flex-wrap gap-2 align-items-center muted mb-4">
+            <span class="badge text-bg-light border">
+              创建：<span th:text="${#temporals.format(post.createdAt, 'yyyy-MM-dd HH:mm')}"></span>
+            </span>
+                        <span class="badge text-bg-light border">
+              更新：<span th:text="${#temporals.format(post.updatedAt, 'yyyy-MM-dd HH:mm')}"></span>
+            </span>
+                    </div>
+
+                    <div class="content-pre fs-6 lh-lg" th:text="${post.content}"></div>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-secondary"
+                           th:href="@{/posts/{id}/edit(id=${post.id})}">
+                            <i class="bi bi-pencil"></i> 编辑
+                        </a>
+
+                        <form th:action="@{/posts/{id}/delete(id=${post.id})}" method="post">
+                            <button class="btn btn-outline-danger" type="submit"
+                                    onclick="return confirm('确认删除这篇文章？')">
+                                <i class="bi bi-trash"></i> 删除
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</html>

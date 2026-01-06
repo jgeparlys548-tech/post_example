@@ -1,0 +1,65 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh"
+      th:replace="layout :: layout(~{::main})">
+<main>
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="mb-3">
+                <a class="btn btn-sm btn-link px-0" href="/">
+                    <i class="bi bi-arrow-left"></i> 返回列表
+                </a>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <h1 class="h4 fw-bold mb-3"
+                        th:text="${mode == 'edit' ? '编辑文章' : '发布文章'}"></h1>
+
+                    <form th:action="${mode == 'edit'} ? @{/posts/{id}(id=${post.id})} : @{/posts}"
+                          method="post" class="needs-validation" novalidate>
+
+                        <div class="mb-3">
+                            <label class="form-label">标题</label>
+                            <input class="form-control form-control-lg" name="title"
+                                   th:value="${post.title}" required maxlength="80"
+                                   placeholder="给文章起个标题吧">
+                            <div class="invalid-feedback">标题不能为空</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">内容</label>
+                            <textarea class="form-control" name="content" rows="12"
+                                      required placeholder="写点什么..."
+                                      th:text="${post.content}"></textarea>
+                            <div class="invalid-feedback">内容不能为空</div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="bi bi-check2"></i> 提交
+                            </button>
+                            <a class="btn btn-outline-secondary" href="/">取消</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Bootstrap 表单校验（纯前端体验）
+        (() => {
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+    </script>
+</main>
+</html>

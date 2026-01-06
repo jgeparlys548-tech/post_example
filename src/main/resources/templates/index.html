@@ -1,0 +1,47 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh"
+      th:replace="layout :: layout(~{::main})">
+<main>
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <h1 class="h3 mb-1">最新文章</h1>
+            <div class="muted">记录想法、分享经验</div>
+        </div>
+        <form class="d-flex gap-2" method="get" action="/" style="max-width: 360px;">
+            <!-- 如果你后续想加搜索，这里就能接上 -->
+            <input class="form-control form-control-sm" name="q" placeholder="搜索（可选扩展）" disabled>
+            <button class="btn btn-sm btn-outline-secondary" type="submit" disabled>
+                <i class="bi bi-search"></i>
+            </button>
+        </form>
+    </div>
+
+    <div th:if="${#lists.isEmpty(posts)}" class="alert alert-info">
+        还没有文章，点击右上角「发布文章」开始吧～
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-4" th:each="p : ${posts}">
+            <div class="card shadow-sm post-card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h2 class="h6 fw-semibold mb-2" th:text="${p.title}">标题</h2>
+                        <span class="badge text-bg-light border">
+              <i class="bi bi-clock"></i>
+              <span th:text="${#temporals.format(p.createdAt, 'MM-dd HH:mm')}"></span>
+            </span>
+                    </div>
+
+                    <p class="text-secondary mb-3"
+                       th:text="${#strings.abbreviate(p.content, 110)}">摘要</p>
+
+                    <a class="btn btn-outline-primary btn-sm"
+                       th:href="@{/posts/{id}(id=${p.id})}">
+                        阅读全文 <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</html>
